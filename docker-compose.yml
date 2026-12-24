@@ -1,0 +1,24 @@
+# Dungeonmaster fuer die Q1-Klausur. Host-nginx terminiert TLS und spricht 127.0.0.1:18260 an.
+name: dungeonmaster
+
+services:
+  app:
+    build: .
+    image: dungeonmaster:1
+    container_name: dungeonmaster_app
+    restart: unless-stopped
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 64
+    mem_limit: 128m
+    env_file: .env
+    ports:
+      - "127.0.0.1:18260:8000"
+    volumes:
+      - state:/data
+    tmpfs:
+      - /tmp:size=8m
+volumes:
+  state:

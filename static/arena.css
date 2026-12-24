@@ -1,0 +1,126 @@
+.weg{fill:none;stroke:#9b1c1c;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 3px white);stroke-dasharray:1;animation:zeichnen 1.4s ease-out}
+@keyframes zeichnen{from{stroke-dashoffset:1}}
+.pulse{filter:drop-shadow(0 0 12px #fa9200)}
+.buehne{display:grid;grid-template-columns:1.15fr 1fr;gap:1.4rem;align-items:start}
+.buehne>*{min-width:0}
+.buehne .kasten{margin-bottom:0}
+.buehne h2{justify-content:center;text-align:center}
+.schauplatz{position:relative;overflow:hidden;border-block:1px solid #392f26;background:radial-gradient(ellipse,#fffef7,#eee3cc)}
+.schauplatz img{display:block;width:100%;mix-blend-mode:multiply}
+.balken{display:flex;gap:1.2rem;margin:.9rem 0}
+.leben{flex:1;font-weight:bold;font-variant:small-caps;font-size:1.02rem}
+.leben span{float:right;font-variant-numeric:tabular-nums}
+.leben div{background:#e2d9c6;border:1px solid #221e1a;padding:2px;clear:both}
+.leben i{height:.68rem;display:block;background:#44604b;width:var(--hp);animation:sinken .8s ease-out}
+.leben:last-child i{background:#984622}
+.leben .kritisch i{background:#880014;box-shadow:0 0 6px #b00020}
+@keyframes sinken{from{width:var(--alt)}}
+.gefahr{animation:warnung 1.6s ease-in-out infinite alternate}
+@keyframes warnung{to{border-color:#9c000f;box-shadow:inset 0 0 22px #ac001b52,0 0 8px #ae001944}}
+@keyframes beben{20%,60%{transform:translate(-5px,2px) rotate(-.35deg)}40%,80%{transform:translate(5px,-2px) rotate(.35deg)}}
+.getroffen{animation:beben .36s ease-out}
+.getroffen img{animation:taumeln .48s}
+@keyframes taumeln{35%{transform:translateX(4%) rotate(3deg);filter:sepia(1) saturate(4)}}
+.effekt{display:inline-block;font-weight:bold;margin:.2rem;padding:.1rem .5rem;background:#fff2cb;border:1px solid #8e6931;animation:glanz 1.1s ease-out}
+.effekt.ring{color:#950020;animation:warnung 1s alternate 3}
+@keyframes glanz{40%{box-shadow:0 0 13px #dca632;background:#fff}}
+.aktion{position:absolute;inset:0;pointer-events:none;display:grid;place-items:center}
+.aktion span{font-size:clamp(3rem,7vw,6rem);color:#902317;text-shadow:0 0 4px white,0 0 12px #ffc55a;animation:streich 1.25s both}
+.aktion.dieb span{color:#131313;animation-name:schatten}
+.aktion.paladin span{color:#ffd65a;animation-name:akkord}
+.aktion.waldläufer span{color:#285734;animation-name:stoss}
+.aktion.krieger span{animation-name:stoss}
+.aktion.barbar span{animation-name:sprung}
+.aktion.barde span{animation-name:akkord}
+@keyframes streich{from{transform:translate(-160%,50%) scale(.2)}60%{transform:scale(1.7)}to{opacity:0;transform:scale(2.4)}}
+@keyframes schatten{from{transform:translate(-200%,80%) rotate(-100deg)}65%{transform:translate(40%,-10%) rotate(40deg)}to{opacity:0;transform:translate(90%,-50%)}}
+@keyframes stoss{from{transform:translateX(-170%)}60%{transform:translateX(30%) scale(1.5)}to{opacity:0}}
+@keyframes sprung{from{transform:translate(-170%,90%)}50%{transform:translateY(-65%) rotate(30deg)}to{transform:translate(90%,40%);opacity:0}}
+@keyframes akkord{from{transform:scale(.3)}to{transform:scale(2.2) rotate(-18deg);opacity:0}}
+details{margin-top:1rem}summary{cursor:pointer;font-weight:bold}
+.wurfplatz{text-align:center}
+.wuerfel{display:flex;gap:1rem;margin:.75rem 0;justify-content:center;flex-wrap:wrap;perspective:400px}
+.wuerfel svg{width:6rem;height:6rem;filter:drop-shadow(1px 5px 2px #33271642)}
+.wuerfel .verworfen{opacity:.33;filter:grayscale(1)}
+.wuerfel .kritisch{color:#975d04;filter:drop-shadow(0 0 10px #ffc126)}
+.wuerfel .patzer{color:#a00018}
+.wuerfel svg{animation:landen .38s ease-out}
+.wuerfel.rollt svg{animation:rollen 1.36s cubic-bezier(.15,.55,.3,1) both;color:#211f1a;opacity:1;filter:none}
+.wuerfel.rollt svg+svg{animation-direction:normal;animation-delay:.09s}
+@keyframes rollen{from{transform:translateX(-80%) rotateX(440deg) rotateZ(-510deg)}55%{transform:translate(8%,-20%) rotateX(125deg) rotateZ(50deg)}80%{transform:rotateX(-24deg) rotateZ(-9deg)}to{transform:none}}
+@keyframes landen{40%{transform:scale(1.16)}}
+.rechnung{font-weight:bold;font-size:1.2rem;margin-bottom:1rem}
+.rechnung span{display:inline-block;animation:erscheinen .23s both;animation-delay:calc(var(--nr)*.17s)}
+@keyframes erscheinen{from{opacity:0;transform:translateY(.5rem)}}
+@media(max-width:50rem){.buehne{grid-template-columns:1fr;gap:.8rem}.buehne h2{font-size:.92rem}.rahmen{padding:.6rem}.balken{gap:.65rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.aktion{display:none}}
+.aktion span svg{display:block;width:1em;height:1em;filter:drop-shadow(0 0 5px white);color:#e2af45}
+.dieb span svg{color:#665b58}
+.krieger span svg{color:#be5947}
+.barde span svg{color:#f6cb64}
+.geist{position:absolute;left:2%;bottom:22%;width:18%;color:#dbf8fc;filter:drop-shadow(0 0 8px #2c859a);animation:schweben 1.4s both}
+@keyframes schweben{from{transform:translateY(50%);opacity:0}50%{transform:translate(15%,-18%)}to{opacity:.8}}
+.effekt svg{width:1.55em;vertical-align:middle;margin-right:.35rem;color:#deac54}
+.schaden{position:absolute;top:24%;font-size:2.4rem;color:#960017;text-shadow:0 0 4px white,0 0 6px white;animation:schaden 1.75s both}
+.schaden.links{left:18%}.schaden.rechts{right:28%}
+@keyframes schaden{from{transform:translateY(80%)}55%{transform:translateY(0)}to{opacity:0;transform:translateY(-42%)}}
+.wuerfel .zahl{font-family:Georgia,serif;font-weight:bold}
+@media(prefers-reduced-motion:reduce){.schaden{display:none}}
+.begruessung{display:flex;align-items:center;gap:1rem}
+.wirth{width:min(36%,150px);height:auto;flex:none}
+.begruessung p{font-style:italic;line-height:1.35;margin:.4rem 0}
+.begruessung b{font-style:normal;font-variant:small-caps}
+.ausgabe .wirth{float:right;margin:0 0 .4rem .8rem;width:min(34%,132px)}
+@media(max-width:30rem){.begruessung{gap:.65rem;font-size:1rem}}
+
+/* Die Sammlung bleibt im Spiel eingeklappt. Im Epilog stehen alle Siegel nebeneinander. */
+.buch,.fund{margin:0 0 1rem;border:1px solid #977039;background:#fffbef;padding:.65rem .9rem}
+.buch summary,.fund>b{font-variant:small-caps;font-weight:bold;letter-spacing:.07em;color:#75211c}
+.buch summary{cursor:pointer}
+.fund{border-inline-start:5px solid #87241f;background:linear-gradient(110deg,#f8eaca,#fffdf6)}
+.sammlung{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.6rem 1rem;margin-top:.5rem}
+.siegel{display:flex;align-items:center;gap:.8rem;line-height:1.26;padding:.4rem 0}
+.siegel svg{width:3.25rem;flex:none;filter:drop-shadow(0 2px 1px #46281333)}
+.siegel strong{font-size:1.1rem;color:#452919}
+.siegel small{display:block;font-size:.98rem;margin-top:.18rem}
+.siegel em{display:block;font-size:.8rem;font-style:normal;font-variant:small-caps;font-weight:bold;letter-spacing:.1em;color:#75211c}
+.siegel .lohn{font-size:.86rem;font-style:italic;color:#6b5648}
+.siegel.s1 em,.popup.s1 span{color:#2a5d93}.siegel.s2 em,.popup.s2 span{color:#6a2f91}.siegel.s3 em,.popup.s3 span{color:#a35f00}
+.popup.s1{border-inline-start-color:#3a6ea5}.popup.s2{border-inline-start-color:#7a3fa0}
+.popup.s3{border-inline-start-color:#d98a00;box-shadow:0 6px 18px #2a160a55,0 0 14px 3px #ffcf3d99,0 0 0 2px #fffbefcc}
+.popup.s2{box-shadow:0 6px 18px #2a160a55,0 0 10px 2px #c79be099,0 0 0 2px #fffbefcc}
+@media(prefers-reduced-motion:no-preference){
+ .fund svg{animation:praegung .48s ease-out both}
+ @keyframes praegung{from{transform:scale(1.5) rotate(-12deg);opacity:0}70%{transform:scale(.92);opacity:1}to{transform:scale(1)}}
+}
+
+/* Neue Erfolge poppen am Rand auf und verschwinden von selbst. Sie blockieren nichts. */
+.popups{position:fixed;z-index:30;right:max(.8rem,env(safe-area-inset-right));bottom:max(.8rem,env(safe-area-inset-bottom));
+ display:flex;flex-direction:column-reverse;gap:.55rem;width:min(19rem,calc(100vw - 1.6rem));pointer-events:none}
+.popup{position:relative;display:flex;align-items:center;gap:.75rem;padding:.55rem .95rem .55rem .65rem;overflow:hidden;
+ border:1px solid #977039;border-inline-start:5px solid #87241f;border-radius:3px;line-height:1.2;
+ background:linear-gradient(110deg,#f8eaca,#fffdf6);box-shadow:0 6px 18px #2a160a55,0 0 0 2px #fffbefcc;
+ opacity:0;animation:aufploppen 6.2s var(--d,.7s) both}
+.popup svg{width:2.9rem;flex:none;filter:drop-shadow(0 2px 1px #46281355)}
+.popup span{display:block;font-size:.8rem;font-variant:small-caps;font-weight:bold;letter-spacing:.1em;color:#75211c}
+.popup strong{display:block;font-size:1.12rem;color:#452919}
+.popup:after{content:"";position:absolute;inset:0;transform:translateX(-120%);
+ background:linear-gradient(100deg,transparent 35%,#ffffffaa 50%,transparent 65%);animation:glanz 1.1s calc(var(--d,.7s) + .45s) ease-out both}
+.funke{position:absolute;width:6px;height:6px;border-radius:50%;background:#e8b84a;opacity:0;left:1.5rem;top:50%;
+ animation:funke .9s calc(var(--d,.7s) + .25s) ease-out both}
+.funke.b{--x:-14px;--y:-22px;background:#fff3b0}.funke.a{--x:20px;--y:-18px}.funke.c{--x:-4px;--y:24px;background:#c8350f}
+@keyframes aufploppen{
+ 0%{opacity:0;transform:translateX(115%) scale(.9)}
+ 8%{opacity:1;transform:translateX(-6%) scale(1.04)}
+ 12%{transform:translateX(1%) scale(.99)}
+ 16%,88%{opacity:1;transform:none}
+ 100%{opacity:0;transform:translateY(8px) scale(.97)}}
+@keyframes glanz{to{transform:translateX(120%)}}
+@keyframes funke{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.2)}}
+@media(prefers-reduced-motion:reduce){
+ .popup{animation-name:nurblenden}.popup:after,.funke{display:none}
+ @keyframes nurblenden{0%{opacity:0}10%,88%{opacity:1}100%{opacity:0}}}
+@media print{.popups{display:none}}
+
+.buehne .spalte{display:grid;gap:1.2rem;align-content:start;min-width:0}
+.buehne .spalte .kasten{margin-bottom:0}

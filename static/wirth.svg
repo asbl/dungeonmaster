@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 330" role="img" aria-labelledby="titel">
+<title id="titel">Magier Wirth mit blauer Brille, weißem Bart und Sternenstab</title>
+<defs>
+ <pattern id="strich" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5L5 0" stroke="#382414" opacity=".38" stroke-width=".8"/></pattern>
+ <pattern id="tuch" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#24364b"/><path d="M0 6L6 0M0 0L6 6" stroke="#637480" stroke-width=".55"/></pattern>
+ <path id="stern" d="M0 -12L2 -3 9 0 2 3 0 12 -2 3 -9 0 -2 -3Z" fill="#f3c367" stroke="#43291a" stroke-width="1"/>
+ <g id="auge">
+  <path d="M-17 1Q-6 -9 8 -4L14 0Q-2 6 -17 1" fill="#fffdf3"/>
+  <ellipse cx="-1" cy="-1" rx="4.6" ry="4.9" fill="#5b787d"/>
+  <circle cx="-1" cy="-1" r="2.4" fill="#19151b" stroke="none"/><circle cx="-2" cy="-3" r="1.25" fill="white" stroke="none"/>
+  <path d="M-18 -1Q-5 -11 14 -1M-15 6Q-3 14 9 5M-20 1L-26 -2M-19 4L-24 7M-10 11Q-5 14 2 12" fill="none"/>
+  <path d="M-22 -19L-14 -16 -18 -21Q-5 -20 14 -14L18 -8 6 -10 10 -8 -9 -12Z" fill="#fff6d8"/>
+ </g>
+</defs>
+<g stroke="#281f20" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.4">
+ <circle cx="148" cy="181" r="132" fill="#f3e5bf"/>
+ <circle cx="148" cy="181" r="126" fill="none" stroke="#ab7f40"/>
+ <path d="M27 180L148 57 269 180 148 303ZM49 109H247L148 289ZM49 247H247L148 75Z" stroke="#c7a86c" fill="none" stroke-width="1"/>
+ <use href="#stern" x="48" y="185"/><use href="#stern" x="28" y="151"/><use href="#stern" x="238" y="82"/>
+ <!-- Robe und hochgeschlagener Kragen -->
+ <path d="M15 299L30 256Q40 235 85 228L59 198 127 216 213 193 204 226Q261 236 278 302Q151 327 15 299Z" fill="url(#tuch)"/>
+ <path d="M33 299L54 256 49 289 68 267 63 303M244 300L224 253 231 287 211 266 215 302" fill="#172334"/>
+ <path d="M58 197Q73 251 144 303Q210 261 219 197L143 224Z" fill="#a44a31"/>
+ <path d="M58 197Q73 251 144 303Q210 261 219 197M68 207Q91 255 144 292Q194 254 210 207" fill="none" stroke="#eec374" stroke-width="3"/>
+ <use href="#stern" x="83" y="277"/><use href="#stern" x="209" y="279"/>
+ <!-- Locke, Scheitel und Schultern -->
+ <path d="M87 107Q54 129 61 167Q62 192 44 205Q60 207 67 199Q68 223 52 231Q73 241 88 224Q90 245 115 249L181 249Q204 242 205 219Q220 234 238 218Q221 211 225 186Q235 140 199 105Z" fill="#b6aa95"/>
+ <path d="M87 107Q54 129 61 167Q62 192 44 205Q60 207 67 199Q68 223 52 231Q73 241 88 224Q90 245 115 249L181 249Q204 242 205 219Q220 234 238 218Q221 211 225 186Q235 140 199 105Z" fill="url(#strich)"/>
+ <g transform="rotate(-5 140 175)">
+ <path d="M83 146Q79 110 139 102Q199 100 196 148L191 189Q180 232 141 239Q106 234 94 209Z" fill="#f4d0a6"/>
+ <path d="M87 148Q112 109 137 117Q158 117 189 143L188 119 141 98 88 118M97 171L111 182 103 187 115 210 96 205ZM188 164L177 183 183 185 170 209 188 197" fill="#c8875e" stroke="none"/>
+ <path d="M161 106Q143 124 115 131Q90 148 94 192Q95 215 70 219Q85 207 75 182Q67 130 102 111ZM159 108Q162 123 181 138Q202 166 194 216Q212 205 204 171Q219 188 221 205Q236 169 205 125Q183 94 159 108Z" fill="#eee6d4"/>
+ <path d="M136 112Q77 133 82 190M148 113Q84 134 88 198M166 111Q198 132 202 174M176 117Q205 138 216 175M76 171Q77 148 87 135" fill="none" stroke="#85725c" stroke-width="1.5"/>
+ <g fill="none" stroke-width="1.2" stroke="#855239">
+ <path d="M121 130Q139 125 156 131M116 139Q141 133 164 140M121 142Q132 139 144 141M132 147L136 153M146 146L143 152M110 185Q99 196 108 201M166 182Q179 185 177 199M115 183L108 190M168 185L173 190"/>
+ </g>
+ <g stroke-width="1.25"><use href="#auge" x="115" y="163"/><use href="#auge" transform="translate(165 163) scale(-1 1)"/></g>
+ <path d="M139 157Q138 169 129 179Q126 185 134 186Q140 193 148 185Q155 185 149 179" fill="#efb68c" stroke-width="1.6"/>
+ <path d="M136 184L132 183M145 184L149 183M139 168L136 179" fill="none" stroke-width="1.1"/>
+ <!-- Blaue rechteckige Brille -->
+ <g fill="none" stroke="#214f82" stroke-width="3.6">
+ <path d="M90 154Q109 151 133 155L131 169Q130 176 114 176Q98 177 95 171ZM147 155Q171 151 191 154L187 170Q185 176 166 176Q150 176 149 170ZM133 158Q140 154 147 158M91 156L84 153M190 156L198 154"/>
+ </g>
+ <path d="M98 162L104 156M102 164L110 156M153 162L159 156" stroke="white" fill="none" stroke-width="1.7"/>
+ <!-- Spitzbart und Schnurrbart -->
+ <path d="M100 188Q110 206 123 204L157 203Q177 201 185 187Q188 212 174 229L179 226Q171 248 154 254L159 251Q143 271 151 283Q122 270 119 244L116 252Q101 236 102 216L97 222Q94 208 100 188Z" fill="#fff4d8"/>
+ <path d="M114 199Q139 211 168 196Q144 221 114 199Z" fill="#793d32" stroke-width="1.5"/>
+ <path d="M139 189Q126 180 113 193Q104 200 98 198Q106 210 122 201L119 205Q138 200 140 195Q150 202 163 201L159 198Q176 205 182 194Q174 198 163 190Q151 182 139 189Z" fill="#fff5df" stroke-width="1.65"/>
+ <g fill="none" stroke="#976c4a" stroke-width="1.3">
+ <path d="M110 200Q120 198 125 191M150 190Q157 197 168 197M105 210Q104 226 112 233M112 212L118 231M122 220Q123 248 139 263M130 218Q130 237 138 245M164 213Q159 232 148 242M173 207Q170 222 162 231M157 219Q156 225 150 232M139 255L143 264M134 212Q140 216 148 211"/>
+ </g></g>
+ <!-- Gefalteter Sternenhut -->
+ <path d="M56 126Q81 79 117 42L177 9 214 19 230 58 205 43 174 49 211 97 223 120Z" fill="url(#tuch)"/>
+ <path d="M86 89L156 51 129 73 190 66 161 80M117 42L177 9 159 32 194 25 210 39 175 36 144 51 150 39Z" fill="#172334" stroke-width="1.2"/>
+ <path d="M72 96Q127 67 202 85L216 104Q145 90 60 118Z" fill="#9d442b"/>
+ <path d="M73 97Q135 68 202 86" stroke="#f8cb73" fill="none"/>
+ <path d="M32 137Q34 116 90 104Q184 80 248 109Q266 118 231 129L208 125Q176 104 119 117Q86 121 63 145Q27 151 32 137Z" fill="url(#tuch)"/>
+ <path d="M39 137Q62 111 135 104T246 117" stroke="#e8b866" stroke-width="2" fill="none"/>
+ <path d="M121 95L136 74 152 91 139 113Z" fill="#eabb65"/><path d="M128 94L137 82 145 92 139 105Z" fill="#467e98"/>
+ <use href="#stern" x="117" y="59"/><use href="#stern" x="177" y="27"/><use href="#stern" x="229" y="63"/>
+ <!-- Stab -->
+ <path d="M245 309L252 195 236 172Q231 153 244 140L244 165 258 177 275 157 270 139Q292 151 282 172L265 195 257 310Z" fill="#bc8144"/>
+ <path d="M249 306L259 191 277 167M242 174L254 183M249 240L262 236M248 248L262 244M248 256L261 252" fill="none" stroke-width="1.4"/>
+ <path d="M241 150L257 123 271 150 257 172Z" fill="#477a93"/><path d="M257 126L259 151 245 149Z" fill="#d0f1f0" stroke="none"/>
+ <use href="#stern" x="258" y="150"/><use href="#stern" x="284" y="120"/>
+ <path d="M248 190L268 192 267 200 248 198Z" fill="#f1c676"/>
+</g></svg>

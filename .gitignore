@@ -1,0 +1,14 @@
+# Python-Caches
+__pycache__/
+.pytest_cache/
+*.pyc
+*.egg-info/
+build/
+dist/
+
+# Secrets und Spielstand (niemals versionieren)
+.env
+zustand*.json
+
+# Lokale Screencast-Aufnahmen
+*.mp4

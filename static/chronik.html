@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Die Klassenchronik – Informatik Q1</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#ffda8b;background:#101b22;color:#fff4db;font-family:Georgia,serif}
+body{margin:0;min-height:100dvh;display:flex;flex-direction:column}
+main{flex:1;display:grid;isolation:isolate}
+article:not([hidden]){display:grid;position:relative;grid-template-columns:55% 45%;align-items:center;overflow:hidden;padding:5vh 6vw}
+article:before,.kunst:empty{background:url("__KARTE__") var(--x) var(--y) / cover}
+article:before{content:"";position:absolute;inset:-6%;opacity:.23;filter:sepia(.7);animation:fahrt 14s ease-out both;z-index:-2}
+article:after{content:"";position:absolute;inset:0;background:linear-gradient(95deg,#07141be8 10%,#102028b0 55%,#111b2040),linear-gradient(transparent 65%,#0d181e);z-index:-1}
+.erzaehlung{grid-area:1/1;animation:auf .65s ease-out}
+small,nav,.werte{font:600 clamp(.85rem,1.35vw,1.6rem)/1.3 system-ui,sans-serif}
+small{color:var(--gold);letter-spacing:.18em;text-transform:uppercase}
+h1{font-size:clamp(2rem,min(5.5vw,10vh),8rem);letter-spacing:-.04em;line-height:1.04;margin:.25em 0;text-wrap:balance;overflow-wrap:anywhere}
+p{font-size:clamp(1.12rem,min(2.35vw,4.7vh),4rem);line-height:1.36;margin:.8em 0 1.2em;text-wrap:pretty}
+.werte{display:flex;gap:2vw;flex-wrap:wrap;border-top:1px solid #ffda8b77;padding-top:1.2em}
+.werte div{animation:auf .65s .35s both}
+.werte div:nth-child(2){animation-delay:.65s}
+.werte div:nth-child(3){animation-delay:.95s}
+strong{font:normal clamp(2.25rem,min(5vw,9vh),7rem)/1 Georgia,serif;display:block;color:var(--gold);margin-bottom:.13em}
+.kunst{grid-area:1/2;display:grid;place-items:center;animation:auf 1s both;margin-left:3vw}
+.kunst:empty{border:6px double #f2ce86;aspect-ratio:1;border-radius:50%;width:min(35vw,62vh);background-size:230%;box-shadow:0 12px 70px #0009;animation:atlas 10s ease-out both}
+img{width:100%;max-height:64vh;object-fit:contain;filter:invert(1) sepia(.65) drop-shadow(0 2px 6px #0007);mix-blend-mode:screen;animation:fahrt 12s both}
+.wirth{filter:drop-shadow(0 16px 30px #0008);mix-blend-mode:normal}
+.medaille{width:min(29vw,53vh);padding:14%;fill:none;stroke:var(--gold);stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round;border:8px double #ffd684;border-radius:50%;background:radial-gradient(#962d21,#481b15);box-shadow:0 0 70px #ffc26855;animation:siegel 1s both}
+@keyframes auf{from{opacity:0;transform:translateY(1.4rem)}}
+@keyframes fahrt{from{transform:scale(.94)}to{transform:scale(1.06)}}
+@keyframes atlas{from{opacity:.1;transform:rotate(-8deg);background-size:150%}to{background-size:245%}}
+@keyframes siegel{from{transform:scale(1.4) rotate(-25deg);opacity:0}}
+article.quiz:not([hidden]){grid-template-columns:48% 52%}
+.quiz .kunst{margin-left:4vw}
+.quiz h1{font-size:clamp(2rem,min(5vw,9vh),7rem)}
+.tafel{width:100%;display:grid;gap:clamp(4px,1vh,14px);font:600 clamp(1rem,min(2vw,4vh),3rem)/1.1 system-ui}
+.balken{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;padding:0 .7em;height:min(8.4vh,5vw);border-radius:.3em;background:#10232ded;border:1px solid #fff3}
+.balken:before{content:"";position:absolute;inset:0 auto 0 0;background:#246768;border-radius:inherit;width:var(--anteil);transform:scaleX(0);transform-origin:left;z-index:-1}
+.balken b{font-size:1.35em;font-variant-numeric:tabular-nums}
+.quiz:not(.geloest) b{font-size:0}
+.quiz:not(.geloest) b:after{content:"?";font-size:clamp(1rem,2.4vw,3rem);color:var(--gold)}
+.geloest .balken:before{animation:wachsen 1s ease-out both}
+.geloest .spitze{border-color:var(--gold);color:var(--gold)}
+.geloest .spitze:before{background:#74411d}
+.geloest .balken b{animation:auf .55s both}
+.geloest .spitze b{animation-delay:.45s}
+@keyframes wachsen{to{transform:scaleX(1)}}
+.antwort{font:600 clamp(1rem,1.5vw,2.5rem) system-ui;min-height:3.6em}
+.antwort strong{font-size:clamp(1.55rem,3vw,4rem);line-height:1.15;animation:auf .6s .6s both}
+.quiz:not(.geloest) strong,.geloest .aufdecken{display:none}
+.aufdecken{color:var(--gold);border-color:var(--gold);background:#10232d}
+nav{background:#091319;padding:1rem 5vw;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.55rem;font-size:1rem}
+button{color:inherit;background:transparent;border:1px solid #ffffff50;border-radius:.45rem;padding:.65em 1em;font:inherit;cursor:pointer}
+button:hover,button:focus-visible{border-color:var(--gold)}
+#play{background:var(--gold);color:#182128;min-width:9em}
+#leiste{display:flex;gap:4px;width:100%}
+#leiste button{flex:1;border:0;padding:10px 0;background:transparent}
+#leiste button:before{display:block;content:"";height:5px;background:linear-gradient(to right,var(--gold) var(--p,0%),#ffffff30 0)}
+#leiste button:hover:before,#leiste [aria-current]:before{box-shadow:0 0 0 1px var(--gold)}
+#nummer{margin:0 .6em;font-variant-numeric:tabular-nums}
+.pause *,.pause article:before{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.geloest .balken:before{transform:none}*,article:before{animation:none!important}}
+@media(max-height:480px) and (orientation:landscape){
+ article:not([hidden]){padding:2vh 6vw}
+ nav{padding:.25rem;font-size:.8rem;gap:.2rem}
+}
+@media(max-aspect-ratio:1/1){
+ article:not([hidden]){grid-template-columns:1fr;padding:3vh 6vw;gap:2vh}
+ article.quiz:not([hidden]){grid-template-columns:1fr;padding:2vh 6vw;gap:1vh}
+ .quiz .kunst{grid-area:2/1;width:100%;max-height:none;margin:0}
+ .quiz .erzaehlung{grid-area:1/1}
+ .quiz p{margin:.5em 0}
+ .quiz .antwort{min-height:2.8em}
+ .balken{height:clamp(1.85rem,5.1vh,3.8rem)}
+ .tafel{gap:.65vh}
+ .kunst{grid-area:1/1;margin:auto;max-height:23vh}
+ .kunst:empty,.medaille,img{height:23vh;width:auto;max-width:84vw}
+ .erzaehlung{grid-area:2/1}
+ .werte{justify-content:space-between;font-size:.8rem}
+ nav{padding:.5rem;font-size:.85rem;gap:.4rem}
+ button{padding:.6em}
+}
+</style>
+<main aria-live="polite">__SZENEN__</main>
+<nav aria-label="Filmsteuerung">
+<div id="leiste" aria-label="Szenen"></div>
+<button id="zurueck" aria-label="Vorige Szene">←</button>
+<button id="play">▶ Film starten</button>
+<button id="vor" aria-label="Nächste Szene">→</button>
+<span id="nummer"></span>
+<button id="voll">Vollbild</button>
+</nav>
+<script>
+const $ = id => document.getElementById(id);
+const szenen = [...document.querySelectorAll('article')];
+const ratezeit = __RATEN__;
+function aufloesen() {
+  const szene = szenen[index];
+  if (!szene.classList.contains('quiz') || szene.classList.contains('geloest')) return;
+  zeit = Math.max(zeit,ratezeit);
+  szene.classList.add('geloest');
+  szene.querySelector('.tafel').removeAttribute('aria-hidden');
+  if (!aktiv) document.body.classList.remove('pause');
+}
+document.querySelectorAll('.aufdecken').forEach(b => b.onclick = aufloesen);
+let index = 0, zeit = 0, vorher, aktiv = false, ende = false;
+const tasten = szenen.map((szene,i) => {
+  const b = document.createElement('button');
+  b.title = (i+1) + ' – ' + szene.querySelector('h1').textContent;
+  b.setAttribute('aria-label', b.title);
+  b.onclick = () => zeige(i);
+  $('leiste').append(b);
+  return b;
+});
+function zeige(i) {
+  index = Math.max(0, Math.min(i,szenen.length-1));
+  ende = false;
+  zeit = 0;
+  vorher = performance.now();
+  szenen.forEach((s,j) => {
+    s.hidden = j !== index;
+    if (!s.hidden && s.classList.contains('quiz')) {
+      s.classList.remove('geloest');
+      s.querySelector('.tafel').setAttribute('aria-hidden','true');
+    }
+    tasten[j].style.setProperty('--p', j < index ? '100%' : '0%');
+    if (j === index) tasten[j].setAttribute('aria-current','step');
+    else tasten[j].removeAttribute('aria-current');
+  });
+  $('nummer').textContent = (index+1) + ' / ' + szenen.length;
+  $('zurueck').disabled = index === 0;
+  $('vor').disabled = index === szenen.length-1;
+  document.body.classList.remove('pause');
+  beschrifte();
+}
+function beschrifte() {
+  $('play').textContent = aktiv ? 'Ⅱ Pause' : ende ? '↻ Nochmal' : index || zeit ? '▶ Weiter' : '▶ Film starten';
+}
+function tick(jetzt) {
+  if (!aktiv) return;
+  zeit += Math.max(0, jetzt - vorher);
+  vorher = jetzt;
+  const dauer = Number(szenen[index].dataset.dauer);
+  if (zeit >= ratezeit) aufloesen();
+  tasten[index].style.setProperty('--p', Math.min(100,zeit/dauer*100)+'%');
+  if (zeit >= dauer) {
+    if (index+1 === szenen.length) {
+      ende = true;
+      umschalten();
+      return;
+    }
+    zeige(index+1);
+  }
+  frame = requestAnimationFrame(tick);
+}
+let frame;
+function umschalten() {
+  if (ende && !aktiv) zeige(0);
+  aktiv = !aktiv;
+  document.body.classList.toggle('pause',!aktiv);
+  beschrifte();
+  vorher = performance.now();
+  if (aktiv) frame = requestAnimationFrame(tick);
+  else cancelAnimationFrame(frame);
+}
+$('play').onclick = umschalten;
+$('zurueck').onclick = () => zeige(index-1);
+$('vor').onclick = () => zeige(index+1);
+$('voll').hidden = !document.fullscreenEnabled;
+$('voll').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+document.onfullscreenchange = () => $('voll').textContent = document.fullscreenElement ? 'Verkleinern' : 'Vollbild';
+document.onvisibilitychange = () => { if (document.hidden && aktiv) umschalten(); };
+document.onkeydown = e => {
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === 'ArrowRight') zeige(index+1);
+  else if (e.key === 'ArrowLeft') zeige(index-1);
+  else if (e.key === ' ' && e.target.tagName !== 'BUTTON') umschalten();
+  else if (e.key === 'f') $('voll').click();
+  else return;
+  e.preventDefault();
+};
+zeige(0);
+</script>
+</html>

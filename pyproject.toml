@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dungeonmaster-classroom"
+version = "0.1.0"
+description = "Validierung und HTML-Darstellung des Dungeonmaster-Remote-Plugins für Classroom"
+readme = "ADAPTER.md"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+license-files = ["src/dungeonmaster_classroom/LICENSE"]
+dependencies = ["classroom-core==0.5.0", "pydantic>=2.14.4,<3"]
+
+[project.optional-dependencies]
+test = ["pytest", "httpx", "classroom-frontend==0.5.0"]
+
+[project.entry-points."classroom.plugin_adapters"]
+dungeonmaster = "dungeonmaster_classroom.adapter"
+
+[project.urls]
+Repository = "https://github.com/asbl/dungeonmaster"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+namespaces = true
+
+[tool.setuptools.package-data]
+dungeonmaster_classroom = ["LICENSE"]
